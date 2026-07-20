@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en" style="">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Apple</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet">
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-container": "#1a1c1d",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed-variant": "#474747",
+                        "surface-bright": "#faf8fe",
+                        "on-primary-fixed": "#1b1b1b",
+                        "on-tertiary-container": "#838486",
+                        "deep-black": "#000000",
+                        "on-surface": "#1a1b1f",
+                        "on-secondary-fixed": "#001b3e",
+                        "on-tertiary-fixed-variant": "#454749",
+                        "secondary-fixed-dim": "#aac7ff",
+                        "surface-variant": "#e3e2e7",
+                        "surface-tint": "#5e5e5e",
+                        "secondary-fixed": "#d7e3ff",
+                        "dark-surface": "#1D1D1F",
+                        "secondary-container": "#5095fe",
+                        "tertiary": "#000000",
+                        "primary-fixed-dim": "#c6c6c6",
+                        "on-tertiary": "#ffffff",
+                        "surface-gray": "#F5F5F7",
+                        "on-tertiary-fixed": "#1a1c1d",
+                        "surface-dim": "#dad9df",
+                        "pure-white": "#FFFFFF",
+                        "surface": "#faf8fe",
+                        "tertiary-fixed-dim": "#c6c6c8",
+                        "on-surface-variant": "#4c4546",
+                        "outline": "#7e7576",
+                        "surface-container-high": "#e9e7ed",
+                        "primary-fixed": "#e2e2e2",
+                        "background": "#faf8fe",
+                        "apple-blue": "#0066CC",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#f1f0f5",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#002d61",
+                        "inverse-primary": "#c6c6c6",
+                        "surface-container-highest": "#e3e2e7",
+                        "tertiary-fixed": "#e2e2e4",
+                        "surface-container-low": "#f4f3f8",
+                        "error": "#ba1a1a",
+                        "surface-container": "#eeedf3",
+                        "inverse-surface": "#2f3034",
+                        "on-background": "#1a1b1f",
+                        "primary-container": "#1b1b1b",
+                        "on-primary-container": "#848484",
+                        "on-secondary-fixed-variant": "#00458e",
+                        "primary": "#000000",
+                        "outline-variant": "#cfc4c5",
+                        "on-error-container": "#93000a",
+                        "secondary": "#005cba"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-gap": "160px",
+                        "margin-mobile": "20px",
+                        "unit": "8px",
+                        "container-max": "1200px",
+                        "gutter": "24px",
+                        "margin-desktop": "40px"
+                    },
+                    "fontFamily": {
+                        "caption": [
+                            "inter"
+                        ],
+                        "body-lg": [
+                            "inter"
+                        ],
+                        "headline-lg": [
+                            "inter"
+                        ],
+                        "display-lg": [
+                            "inter"
+                        ],
+                        "display-lg-mobile": [
+                            "inter"
+                        ],
+                        "label-md": [
+                            "inter"
+                        ],
+                        "headline-md": [
+                            "inter"
+                        ],
+                        "body-md": [
+                            "inter"
+                        ]
+                    },
+                    "fontSize": {
+                        "caption": [
+                            "12px",
+                            {
+                                "lineHeight": "1.4",
+                                "fontWeight": "400"
+                            }
+                        ],
+                        "body-lg": [
+                            "19px",
+                            {
+                                "lineHeight": "1.5",
+                                "fontWeight": "400"
+                            }
+                        ],
+                        "headline-lg": [
+                            "32px",
+                            {
+                                "lineHeight": "1.25",
+                                "letterSpacing": "-0.01em",
+                                "fontWeight": "600"
+                            }
+                        ],
+                        "display-lg": [
+                            "56px",
+                            {
+                                "lineHeight": "1.1",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "700"
+                            }
+                        ],
+                        "display-lg-mobile": [
+                            "40px",
+                            {
+                                "lineHeight": "1.1",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "700"
+                            }
+                        ],
+                        "label-md": [
+                            "14px",
+                            {
+                                "lineHeight": "1.2",
+                                "letterSpacing": "0.01em",
+                                "fontWeight": "500"
+                            }
+                        ],
+                        "headline-md": [
+                            "24px",
+                            {
+                                "lineHeight": "1.3",
+                                "fontWeight": "600"
+                            }
+                        ],
+                        "body-md": [
+                            "17px",
+                            {
+                                "lineHeight": "1.5",
+                                "fontWeight": "400"
+                            }
+                        ]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-surface text-on-surface">
+    <!-- TopNavBar -->
+    <nav class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-2xl border-b border-outline-variant/30">
+        <div class="flex items-center px-margin-desktop w-full max-w-container-max mx-auto h-16 justify-center gap-6">
+            <a class="text-on-surface-variant hover:text-on-surface transition-colors" href="/"><img
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGZiUExDgOSQ4OE6KwkSYcAtieFroVKrr01dpK1RgQDrSzcRR3CZ9W9hs8WbkJdl_yhPAvWCmbUayJzt3JutWhuGE7BemzZyC-1rKUgUtpaAAZAry62gUSRgaZC4SXVGV5z8-Iq3xukJvedhh5rPAksX4QZZZomaLTZQdzeHNol63CLsG0rv1x7-UiTaZ1YgmykXRccq4qziBCiymidA9vSAbG9MPho-506GDHzU4OtPEw9FFkQAS28i9ijbjwp_FZxRM=s0"
+                    alt="Apple Logo" class="h-6 w-auto object-contain"></a>
+            <div class="hidden md:flex items-center space-x-8">
+                <a class="text-on-surface-variant text-sm font-medium hover:text-on-surface transition-colors"
+                    href="#">Store</a>
+                <a class="text-on-surface-variant text-sm font-medium hover:text-on-surface transition-colors"
+                    href="#">Mac</a>
+                <a class="text-on-surface-variant text-sm font-medium hover:text-on-surface transition-colors"
+                    href="#">iPad</a>
+                <a class="text-on-surface-variant text-sm font-medium hover:text-on-surface transition-colors"
+                    href="#">iPhone</a>
+                <a class="text-on-surface-variant text-sm font-medium hover:text-on-surface transition-colors"
+                    href="#">Watch</a>
+                <a class="text-on-surface-variant text-sm font-medium hover:text-on-surface transition-colors"
+                    href="#">Vision</a>
+                <a class="text-on-surface-variant text-sm font-medium hover:text-on-surface transition-colors"
+                    href="#">AirPods</a>
+                <a class="text-on-surface-variant text-sm font-medium hover:text-on-surface transition-colors"
+                    href="#">TV &amp; Home</a>
+                <a class="text-on-surface-variant text-sm font-medium hover:text-on-surface transition-colors"
+                    href="#">Entertainment</a>
+                <a class="text-on-surface-variant text-sm font-medium hover:text-on-surface transition-colors"
+                    href="#">Accessories</a>
+                <a class="text-on-surface-variant text-sm font-medium hover:text-on-surface transition-colors"
+                    href="#">Support</a>
+            </div>
+            <div class="flex items-center space-x-6">
+                <span
+                    class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-on-surface transition-colors text-xl">search</span>
+                <span
+                    class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-on-surface transition-colors text-xl">shopping_bag</span>
+            </div>
+        </div>
+    </nav>
+    <section class="w-full bg-surface-gray pt-12 overflow-hidden relative">
+        <div class="w-full max-w-[2560px] mx-auto flex flex-col items-center text-center py-12">
+            <div class="relative z-10 flex flex-col items-center">
+                <h2
+                    class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-2">
+                    College, sorted.</h2>
+                <p
+                    class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-4 px-margin-mobile">
+                    Get a gift card from $100 to $150* when you buy Mac or iPad with education savings.</p>
+                <a class="text-apple-blue hover:underline font-body-lg text-body-lg mb-8" href="#">Shop</a>
+            </div>
+            <img alt="Back to School" class="w-full h-auto object-cover max-w-[1500px] -mt-4 md:-mt-16 scale-[1.2] md:scale-[1.4] origin-bottom relative z-0"
+                src="https://lh3.googleusercontent.com/aida/AP1WRLuWCDB3W_-o83JsE_jd6h8wkvi9iIPhuQiDtzsW36fFrH15bZ_9-Y4u2rcAPIOvd3RksQGKWb3FFTZ3-cJF8L2OpDQNVHmys7dyee5LQtjH9k5FaiqS7tQT75yXtYsyYvkHAW1rWaNbCvkNx3kcogknfp4He7lfQHUO0imWoNzPhojFVhQGy-tJY3Jub5nZN11IY8GAVzyVHcipWFMqZ2vfDeMPaeG7KOiHuxvS2bl4KaHz06REvEIx19Q=s0">
+        </div>
+    </section>
+    <main class="">
+        <!-- Hero 1: iPhone -->
+        <section
+            class="relative w-full h-[650px] md:h-[900px] bg-surface-gray flex flex-col items-center justify-start overflow-hidden pt-10">
+            <div class="text-center z-10 flex flex-col items-center">
+                <h2
+                    class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-2">
+                    iPhone</h2>
+                <p
+                    class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-6">
+                    Meet the latest iPhone lineup.</p>
+                <div class="flex space-x-4">
+                    <a class="bg-primary text-on-primary px-6 py-2 rounded-full font-label-md text-label-md hover:opacity-80 transition-opacity"
+                        href="#">Learn more</a>
+                    <a class="border border-primary text-primary px-6 py-2 rounded-full font-label-md text-label-md hover:bg-primary/5 transition-colors"
+                        href="#">Shop iPhone</a>
+                </div>
+            </div>
+            <div class="absolute bottom-[-5%] md:bottom-[-10%] w-full flex justify-center items-end h-3/4 md:h-5/6">
+                <img alt="iPhone lineup"
+                    class="object-contain w-full max-w-[1600px] h-full scale-[1.5] md:scale-[1.9] origin-bottom"
+                    src="https://lh3.googleusercontent.com/aida/AP1WRLtC0NHFsOyX9IKqv-0qjzU9g8R6VZ_e5RaxldQewFoRI0xbRk1ZxE9NtQU5aMIDmegVo5DNkv-JlyfzNCV3_GpjynOVEaUYKgVtCFe2PsThv40Zq_8CDCPdCpItyQwVEbW1d69HXHmFNnp4Ud8hpHqsY26VMHBMuJqOzcnhzdnINo-rzdwfMeW6Bm_-0z7KknlMlndhzEYXCe5n27gnaJPGRDResxWCxr9CB0tRloTgizMvbYPXmYnHcYO1=s0">
+            </div>
+        </section>
+        <!-- Hero 2: MacBook Air -->
+        <section
+            class="relative w-full h-[600px] md:h-[800px] bg-[#E3F2FD] flex flex-col items-center justify-start pt-16 overflow-hidden mt-2">
+            <div class="text-center z-10 flex flex-col items-center">
+                <h2
+                    class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-2">
+                    MacBook Air</h2>
+                <p
+                    class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-6">
+                    Now supercharged by M5.</p>
+                <div class="flex space-x-4">
+                    <a class="bg-primary text-on-primary px-6 py-2 rounded-full font-label-md text-label-md hover:opacity-80 transition-opacity"
+                        href="#">Learn more</a>
+                    <a class="border border-primary text-primary px-6 py-2 rounded-full font-label-md text-label-md hover:bg-primary/5 transition-colors"
+                        href="#">Buy</a>
+                </div>
+            </div>
+            <div class="absolute bottom-[-5%] md:bottom-[-10%] w-full flex justify-center items-end h-3/4 md:h-5/6">
+                <img class="object-contain w-full max-w-[1400px] h-full scale-[1.5] md:scale-[1.8] origin-bottom"
+                    data-alt="A sleek silver MacBook Air floating slightly angled in mid-air against a soft, light blue gradient background, demonstrating lightness and premium design."
+                    src="https://lh3.googleusercontent.com/aida/AP1WRLtzT5BCJPx8qYJVFbKlS4dqkmwolzib67bvUTfocA9h7auzpkKJVxcBWRqdtvpfz0r3a3hLC5HjpqZX44qHiKENigSZnR232O7oCJWG95JqsBaRgvYTIEmVgNzLzwfaZGbteljFUxtgV1WaiqZvZN3g24HkSEqhuEPxtzn8cy6PN16wDQ92bgBxb0uI-xXpScO8VHgrdbUGgX6OKDcrjzX_b2JFKK7a9BEEXXoKS0P5DFfuTqOFE1Ijr0oi=s0">
+            </div>
+        </section>
+        <!-- Bento Grid -->
+        <section class="w-full max-w-[2560px] mx-auto px-2 md:px-4 mt-2">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-4">
+                <!-- iPad Pro -->
+                <div
+                    class="relative bg-[#E3F2FD] h-[500px] md:h-[600px] flex flex-col items-center pt-10 overflow-hidden">
+                    <div class="text-center z-10 flex flex-col items-center">
+                        <h3
+                            class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-2">
+                            iPad Air</h3>
+                        <p class="font-body-lg text-body-lg text-primary text-center px-4 mb-4 max-w-md">Now
+                            supercharged by M4.</p>
+                        <div class="flex space-x-4"><a
+                                class="bg-primary text-on-primary px-4 py-2 rounded-full font-label-md text-label-md hover:opacity-80 transition-opacity"
+                                href="#">Learn more</a><a
+                                class="border border-primary text-primary px-4 py-2 rounded-full font-label-md text-label-md hover:bg-primary/5 transition-colors"
+                                href="#">Buy</a></div>
+                    </div>
+                    <div class="absolute bottom-0 w-full h-1/2 flex justify-center"><img
+                            class="object-contain w-full h-full"
+                            data-alt="A lineup of colorful new iPad Air models floating diagonally, showing light blue, purple, starlight, and space gray finishes against a soft blue gradient background."
+                            src="https://lh3.googleusercontent.com/aida/AP1WRLuykOo5ovTC5LJGcqdJAjZ0mZJXUxkPCyHHa9KvPCMy6jcy0fl3TyzOJSs9i7UqI6o6GBexIEsbCHE0YSPDykJdHXVqgczFZm7wOf8o7YUXhWq74CdR1l3PSy2ps1cw3FW9lCG4pvRk5JI4RMfMGdVIg5BOnqdG9MDH_Co-JUbnsW_aPeYK4qO08mrExAQeu4f8zlzpgyES_bDdvuvR1AfQ8nMjfgWNZMQ6q2j8dlNKr7GZdbncBll7qMRN=s0">
+                    </div>
+                </div>
+                <!-- MacBook Pro -->
+                <div class="relative bg-black h-[500px] md:h-[600px] flex flex-col items-center pt-10 overflow-hidden">
+                    <div class="text-center z-10 flex flex-col items-center">
+                        <h3
+                            class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-white mb-2">
+                            MacBook Pro</h3>
+                        <p class="font-body-lg text-body-lg text-white text-center px-4 mb-4 max-w-md">Now with M5, M5
+                            Pro, and M5 Max.</p>
+                        <div class="flex space-x-4">
+                            <a class="bg-white text-black px-4 py-2 rounded-full font-label-md text-label-md hover:opacity-80 transition-opacity"
+                                href="#">Learn more</a>
+                            <a class="border border-white text-white px-4 py-2 rounded-full font-label-md text-label-md hover:bg-white/10 transition-colors"
+                                href="#">Buy</a>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 w-full h-1/2 flex justify-center">
+                        <img class="object-contain w-full h-full"
+                            data-alt="A Space Black MacBook Pro partially open, dramatic lighting highlighting the keyboard and edge profile against a deep black background, moody and powerful aesthetic."
+                            src="https://lh3.googleusercontent.com/aida/AP1WRLsqcK_w0xJXvSgKwCyy-aF3dooN1VlTxo1u0DG4LB9iFrHPXTXP7GnhVltylzevrQPTC9Evdm942hkp1camx3ETej_rSX0fZl3F9xUi7EPOGJtWQqZGWNU5co_vbUW5G6RNH-oLMDanfEzanXG4GCxF4OPmQ07rv7Fo8A-Z-_0vNBhyIpFbq_TNr3ySYN3FNKDsfKBGQpUB94AHhSxnVsQrWPQjOaySe98JiN4_WoLDIPmDwXR4LkDPg7k=s0">
+                    </div>
+                </div>
+                <!-- Apple Watch Series 11 -->
+                <div
+                    class="relative bg-surface-gray h-[500px] md:h-[600px] flex flex-col items-center pt-10 overflow-hidden">
+                    <div class="text-center z-10 flex flex-col items-center">
+                        <div class="flex items-center space-x-2 mb-2 text-primary">
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 1;">apps</span>
+                            <h3
+                                class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg">
+                                WATCH</h3>
+                        </div>
+                        <p class="font-body-md text-body-md font-semibold tracking-wider text-primary mb-2 uppercase">
+                            Series 11</p>
+                        <p class="font-body-lg text-body-lg text-primary text-center px-4 mb-4 max-w-md">The ultimate
+                            way to watch your health.</p>
+                        <div class="flex space-x-4">
+                            <a class="bg-primary text-on-primary px-4 py-2 rounded-full font-label-md text-label-md hover:opacity-80 transition-opacity"
+                                href="#">Learn more</a>
+                            <a class="border border-primary text-primary px-4 py-2 rounded-full font-label-md text-label-md hover:bg-primary/5 transition-colors"
+                                href="#">Buy</a>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 w-full h-1/2 flex justify-center">
+                        <img class="object-contain w-full h-full"
+                            data-alt="A new Apple Watch Series 11 shown up close, highlighting its sleek case and bright display, set against a clean, minimal light background."
+                            src="https://lh3.googleusercontent.com/aida/AP1WRLvxUG22ORW9nOvWy-v1c7AykNP4y4Punjoj9joDdUtLdInG34My9ule8Jim9wGGXPFI6IJ8ULO0T2am4lJ3RC2dI4oyHedo3iWZraBSipuS0xzhnw14elr2GD28ltQZvqyxQMqSB3EEHvsjyrLc7YIIU0eIuanSJLBS9cIhPRKxhl1DeykYk9XYyUPnU9CM6lNRi2jakfgrzUdWNlMQcNvEeJTK7ZEzQkvRtyFP3nNgbEwkaNmNfZkvWe8=s0">
+                    </div>
+                </div>
+                <!-- iPad Air -->
+                <div
+                    class="relative bg-surface-gray h-[500px] md:h-[600px] flex flex-col items-center pt-10 overflow-hidden">
+                    <div class="text-center z-10 flex flex-col items-center">
+                        <h3
+                            class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-2">
+                            iPad Pro</h3>
+                        <p class="font-body-lg text-body-lg text-primary text-center px-4 mb-4 max-w-md">Advanced AI
+                            performance and game-changing capabilities.</p>
+                        <div class="flex space-x-4"><a
+                                class="bg-primary text-on-primary px-4 py-2 rounded-full font-label-md text-label-md hover:opacity-80 transition-opacity"
+                                href="#">Learn more</a><a
+                                class="border border-primary text-primary px-4 py-2 rounded-full font-label-md text-label-md hover:bg-primary/5 transition-colors"
+                                href="#">Buy</a></div>
+                    </div>
+                    <div class="absolute bottom-0 w-full h-1/2 flex justify-center"><img
+                            class="object-contain w-full h-full"
+                            data-alt="The new iPad Pro leaning dynamically on a minimalist surface, showing its thin profile and bright, vibrant screen display against a clean studio background."
+                            src="https://lh3.googleusercontent.com/aida/AP1WRLuGUM4k7Gj9BlIdmhpa-lomior2kpxbaMIzTv3BjCELRslXQD7CBuYiPT4cnXGw2hNKOQk18GG6GsqL1A0dgQbCdbSd8T4Szo9x_GOSmf9kGF302VwhaSaxvryQAGS5StpA3L_Ut8kendiMZ2FK1oMP_-GMBwoy8b7kOsPt_u78mh9Au0RcZCWDHioi5AaAonbnYFZMxb7xhAIVQZgkSH74lgLEOWfu9a2FXoJr9uIO0XFpCNPpC8SZNBix=s0">
+                    </div>
+                </div>
+                <!-- Apple Trade In -->
+                <div
+                    class="relative bg-surface-gray h-[500px] md:h-[600px] flex flex-col items-center pt-10 overflow-hidden">
+                    <div class="text-center z-10 flex flex-col items-center">
+                        <h3
+                            class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-2">
+                            Apple Trade In</h3>
+                        <p class="font-body-lg text-body-lg text-primary text-center px-4 mb-4 max-w-md">Get up to
+                            $195–$695 in credit when you trade in iPhone 13 or higher.</p>
+                        <div class="flex space-x-4">
+                            <a class="bg-apple-blue text-on-primary px-4 py-2 rounded-full font-label-md text-label-md hover:opacity-80 transition-opacity"
+                                href="#">Get your estimate</a>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-[-5%] md:bottom-[-10%] w-full h-1/2 md:h-3/4 flex justify-center items-end">
+                        <img alt="Apple Trade In" class="object-contain w-full max-w-[1000px] h-full scale-[1.3] md:scale-[1.6] origin-bottom"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnwaa8zuGCcPNxeGekIx7ojkLlq_6k_GdpmrRyt-TA_ZxAI8KcGGeiLOr5loCpBViRSIWdiHp7XxxIfisaI4DdXWjPQO6KjGmK1hSmDQoNPLC8w465ZfIhOUbAqJcpqK3gpaLgoX4evOQmiHmU2jt4wsOE8Fes7buCXcW4AQN54rseZvT1WOp7EHT87cwB98yDvOlJBWKf2WBGXnNvs3M2oIQd147HV9Itxeoq-641wPVdqC4pRU0supKQbWZjiHkLArI=s0">
+                    </div>
+                </div>
+                <!-- Apple Card -->
+                <div
+                    class="relative bg-surface-gray h-[500px] md:h-[600px] flex flex-col items-center pt-10 overflow-hidden">
+                    <div class="text-center z-10 flex flex-col items-center">
+                        <h3
+                            class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-2">
+                            Apple Card</h3>
+                        <p class="font-body-lg text-body-lg text-primary text-center px-4 mb-4 max-w-md">Get up to 3%
+                            Daily Cash back with every purchase.</p>
+                        <div class="flex space-x-4">
+                            <a class="bg-primary text-on-primary px-4 py-2 rounded-full font-label-md text-label-md hover:opacity-80 transition-opacity"
+                                href="#">Learn more</a>
+                            <a class="border border-primary text-primary px-4 py-2 rounded-full font-label-md text-label-md hover:bg-primary/5 transition-colors"
+                                href="#">Apply now</a>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-[-5%] md:bottom-[-10%] w-full h-1/2 md:h-3/4 flex justify-center items-end">
+                        <img alt="Apple Card" class="object-contain w-full max-w-[1000px] h-full scale-[1.3] md:scale-[1.6] origin-bottom"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxNCO7mlKP7yChhuVdgD9JhqvWbvUzFR1aTlhTwjqt_8dQ-4e-RndtxGZBtSvPOnOhZ-i8ISTJhgfHR6ayzoQsGbRDIOnThTXnc-lk2uasWgpTGKGP2xEs4OSAvIaoXK9AFGMIplhHlxAsw5otIJZrNhrKCoPmZy1k1nWKGcxsYWzjqMpdwWC0Nu7wMaKYbYFZNBb6MYL9vu0IjyrhmHUzh_c49jw1v9WSqkAfjHYj6YYNnDtt3XSDFTDt-jxjqXykGJQ=s0">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-surface-gray dark:bg-tertiary-container mt-section-gap w-full">
+        <div
+            class="flex flex-col w-full px-margin-mobile md:px-margin-desktop py-12 max-w-container-max mx-auto border-t border-outline-variant/30">
+            <div class="text-caption font-caption text-on-surface-variant dark:text-on-tertiary-container mb-4">
+                <p class="">Copyright © 2024 Apple Inc. All rights reserved.</p>
+            </div>
+            <div class="flex flex-wrap gap-4">
+                <a class="font-caption text-caption text-on-surface-variant dark:text-on-tertiary-container hover:underline hover:text-on-surface dark:hover:text-on-primary transition-colors"
+                    href="#">Privacy Policy</a>
+                <a class="font-caption text-caption text-on-surface-variant dark:text-on-tertiary-container hover:underline hover:text-on-surface dark:hover:text-on-primary transition-colors"
+                    href="#">Terms of Use</a>
+                <a class="font-caption text-caption text-on-surface-variant dark:text-on-tertiary-container hover:underline hover:text-on-surface dark:hover:text-on-primary transition-colors"
+                    href="#">Sales and Refunds</a>
+                <a class="font-caption text-caption text-on-surface-variant dark:text-on-tertiary-container hover:underline hover:text-on-surface dark:hover:text-on-primary transition-colors"
+                    href="#">Legal</a>
+                <a class="font-caption text-caption text-on-surface-variant dark:text-on-tertiary-container hover:underline hover:text-on-surface dark:hover:text-on-primary transition-colors"
+                    href="#">Site Map</a>
+            </div>
+        </div>
+    </footer>
+
+
+
+
+
+
+</body>
+
+</html>

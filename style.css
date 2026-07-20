@@ -1,0 +1,599 @@
+/* =========================================================
+   APPLE HOMEPAGE CLONE — styles.css
+   Organized in the order things appear in index.html:
+   1. Reset & base
+   2. Navigation bar (Flexbox)
+   3. Hero section (Flexbox)
+   4. Feature grid (CSS Grid)
+   5. Product "mock" illustrations (pure CSS, no images)
+   6. Services strip / banner (Flexbox)
+   7. Footer (Flexbox + Grid)
+   8. Responsive breakpoints
+   ========================================================= */
+
+/* ---------- 1. RESET & BASE ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --black: #1d1d1f;
+    --gray-text: #86868b;
+    --bg-light: #f5f5f7;
+    --white: #ffffff;
+    --blue: #0071e3;
+    --max-width: 1180px;
+    --nav-height: 44px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, "SF Pro Display", "Segoe UI", Helvetica, Arial, sans-serif;
+    color: var(--black);
+    background: var(--white);
+    line-height: 1.47;
+    -webkit-font-smoothing: antialiased;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+/* Reusable "Learn more >" link style, used across every section */
+.link-arrow {
+    color: var(--blue);
+    font-size: 17px;
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+.link-arrow span {
+    margin-left: 2px;
+}
+
+.link-arrow:hover {
+    text-decoration: underline;
+}
+
+.hero-links {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+/* ---------- 2. NAVIGATION BAR ---------- */
+/* Flexbox is the right tool here: a single row of items that needs to be
+   distributed and vertically centered (logo | links | icons). There is no
+   two-dimensional arrangement to solve, so Grid would be overkill. */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.nav-container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    height: var(--nav-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+}
+
+.nav-links {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    gap: 34px;
+}
+
+.nav-links a {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--black);
+    opacity: 0.85;
+}
+
+.nav-links a:hover {
+    opacity: 1;
+}
+
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    color: var(--black);
+    cursor: pointer;
+    display: flex;
+}
+
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.nav-toggle span {
+    width: 20px;
+    height: 2px;
+    background: var(--black);
+}
+
+/* ---------- 3. HERO SECTION ---------- */
+/* Flexbox again: two content blocks (text + visual) that sit side by side
+   and need to wrap into a single stacked column on small screens. */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 60px 24px;
+    min-height: 520px;
+}
+
+.hero-content {
+    flex: 1;
+    min-width: 280px;
+}
+
+.hero-eyebrow {
+    font-size: 21px;
+    font-weight: 600;
+    color: var(--gray-text);
+    margin-bottom: 8px;
+}
+
+.hero-title {
+    font-size: 56px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    margin-bottom: 16px;
+}
+
+.hero-subtitle {
+    font-size: 24px;
+    color: var(--gray-text);
+    margin-bottom: 20px;
+}
+
+.hero-visual {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    min-width: 280px;
+}
+
+/* ---------- 4. FEATURE GRID ---------- */
+/* CSS Grid is the right tool here: this is a genuinely two-dimensional
+   layout — cards need to line up in both rows AND columns, and the large
+   MacBook card needs to span two columns while the rest sit 2-per-row.
+   That kind of spanning is exactly what Grid is built for; Flexbox can
+   fake it but Grid's grid-column/row spans make it declarative and clean. */
+.feature-grid {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 24px 60px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    background: var(--bg-light);
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.feature-card--large {
+    grid-column: span 2;
+    flex-direction: row;
+    align-items: center;
+}
+
+.feature-card__visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    flex: 1;
+    min-height: 220px;
+}
+
+.feature-card__text {
+    padding: 8px 40px 40px;
+}
+
+.feature-card--large .feature-card__text {
+    padding: 40px;
+    flex: 1;
+}
+
+.feature-eyebrow {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gray-text);
+    margin-bottom: 6px;
+}
+
+.feature-card h2 {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    margin-bottom: 8px;
+}
+
+.feature-copy {
+    color: var(--gray-text);
+    margin-bottom: 16px;
+}
+
+/* ---------- 5. PRODUCT MOCK ILLUSTRATIONS (pure CSS) ---------- */
+/* Instead of external images, each product is represented with simple
+   CSS shapes + gradients. This keeps the page self-contained and is a
+   good exercise in box-shadow / border-radius / gradient layering. */
+
+.phone-mock {
+    width: 200px;
+    height: 420px;
+    background: linear-gradient(160deg, #3a3a3c, #1d1d1f 60%);
+    border-radius: 42px;
+    border: 6px solid #3a3a3c;
+    position: relative;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25);
+}
+
+.phone-notch {
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 20px;
+    background: #000;
+    border-radius: 12px;
+}
+
+.phone-screen {
+    position: absolute;
+    inset: 10px;
+    border-radius: 32px;
+    background: linear-gradient(200deg, #5e5ce6, #0071e3 40%, #1d1d1f 100%);
+}
+
+.mac-mock {
+    width: 280px;
+}
+
+.mac-screen {
+    width: 100%;
+    height: 160px;
+    background: linear-gradient(160deg, #a6c8ff, #d4e4ff 60%, #f5f5f7);
+    border: 8px solid #d6d6d8;
+    border-radius: 10px;
+}
+
+.mac-base {
+    width: 110%;
+    margin-left: -5%;
+    height: 12px;
+    background: #d6d6d8;
+    border-radius: 0 0 8px 8px;
+    margin-top: -2px;
+}
+
+.watch-mock {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.watch-band {
+    width: 60px;
+    height: 40px;
+    background: #d1453b;
+}
+
+.watch-band--top {
+    border-radius: 10px 10px 0 0;
+}
+
+.watch-band--bottom {
+    border-radius: 0 0 10px 10px;
+}
+
+.watch-face {
+    width: 100px;
+    height: 110px;
+    background: linear-gradient(160deg, #2c2c2e, #000);
+    border: 6px solid #3a3a3c;
+    border-radius: 26px;
+    margin: -2px 0;
+    position: relative;
+    z-index: 1;
+}
+
+.ipad-mock {
+    width: 160px;
+    height: 220px;
+    background: linear-gradient(160deg, #e8e8ed, #c7c7cc);
+    border-radius: 16px;
+    border: 6px solid #d6d6d8;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.airpods-mock {
+    display: flex;
+    gap: 24px;
+}
+
+.airpod {
+    width: 34px;
+    height: 90px;
+    background: linear-gradient(160deg, #fff, #e5e5e7);
+    border-radius: 18px 18px 30px 30px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+    position: relative;
+}
+
+.airpod::after {
+    content: "";
+    position: absolute;
+    bottom: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 24px;
+    background: #e5e5e7;
+    border-radius: 3px;
+}
+
+.vision-mock {
+    width: 220px;
+    height: 90px;
+    background: linear-gradient(200deg, #4a4a4c, #1d1d1f);
+    border-radius: 40px 40px 50px 50px / 45px 45px 60px 60px;
+    position: relative;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.vision-mock::before {
+    content: "";
+    position: absolute;
+    inset: 14px 20px;
+    background: linear-gradient(120deg, #0071e3, #5e5ce6);
+    border-radius: 30px;
+    opacity: 0.8;
+}
+
+.tv-mock {
+    width: 220px;
+    height: 130px;
+    background: #1d1d1f;
+    border-radius: 8px;
+    position: relative;
+}
+
+.tv-mock::after {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    background: linear-gradient(135deg, #ff453a, #ff9f0a, #0071e3);
+    border-radius: 4px;
+    opacity: 0.85;
+}
+
+/* ---------- 6. SERVICES STRIP / BANNER ---------- */
+/* Flexbox: three equal-width promo blocks in one row, wrapping to a
+   stacked column on narrow screens — a one-dimensional layout again. */
+.services-strip {
+    display: flex;
+    gap: 20px;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 24px 60px;
+    flex-wrap: wrap;
+}
+
+.services-item {
+    flex: 1;
+    min-width: 260px;
+    background: var(--bg-light);
+    border-radius: 18px;
+    padding: 32px;
+}
+
+.services-item h3 {
+    font-size: 22px;
+    margin-bottom: 6px;
+}
+
+.services-item p {
+    color: var(--gray-text);
+    margin-bottom: 16px;
+}
+
+.banner {
+    text-align: center;
+    background: linear-gradient(135deg, #1d1d1f, #3a3a3c);
+    color: var(--white);
+    padding: 70px 24px;
+    margin-bottom: 60px;
+}
+
+.banner h2 {
+    font-size: 36px;
+    margin-bottom: 8px;
+}
+
+.banner p {
+    color: #d2d2d7;
+    margin-bottom: 14px;
+}
+
+.banner .link-arrow {
+    color: #2997ff;
+}
+
+/* ---------- 7. FOOTER ---------- */
+.footer {
+    background: var(--bg-light);
+    padding: 24px;
+    font-size: 12px;
+    color: var(--gray-text);
+}
+
+.footer-note {
+    max-width: var(--max-width);
+    margin: 0 auto 16px;
+}
+
+.footer hr {
+    border: none;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    max-width: var(--max-width);
+    margin: 16px auto;
+}
+
+/* Grid fits the footer link columns naturally: a fixed number of equal
+   columns that should reflow to fewer columns as the viewport shrinks. */
+.footer-columns {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.footer-col h4 {
+    color: var(--black);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.footer-col li {
+    margin-bottom: 8px;
+}
+
+.footer-col a:hover {
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.footer-legal {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.footer-legal a:hover {
+    text-decoration: underline;
+}
+
+/* ---------- 8. RESPONSIVE BREAKPOINTS ---------- */
+@media (max-width: 900px) {
+    .hero-title {
+        font-size: 42px;
+    }
+
+    .feature-card--large {
+        grid-column: span 2;
+        flex-direction: column;
+    }
+
+    .footer-columns {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .nav-links {
+        display: none;
+    }
+
+    .nav-toggle {
+        display: flex;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px 24px;
+    }
+
+    .hero-links {
+        justify-content: center;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-card--large {
+        grid-column: span 1;
+    }
+
+    .footer-columns {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 32px;
+    }
+
+    .footer-columns {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+    }
+}
